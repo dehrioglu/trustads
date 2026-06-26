@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    linear-gradient(180deg, rgba(239, 246, 255, 0.92), rgba(248, 250, 252, 0) 460px),
+    #f8fafc;
+  color: #0f172a;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+}
+
+.focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.focus-ring:focus-visible {
+  outline-color: #2563eb;
+}
+
+@layer components {
+  .premium-card {
+    @apply min-w-0 max-w-full rounded-lg border border-slate-200/80 bg-white shadow-soft transition duration-300 ease-out;
+  }
+
+  .premium-card-hover {
+    @apply hover:-translate-y-0.5 hover:border-trust/35 hover:shadow-lift;
+  }
+
+  .dashboard-panel {
+    @apply min-w-0 max-w-full rounded-lg border border-slate-200/80 bg-white/95 shadow-soft backdrop-blur;
+  }
+
+  .icon-surface {
+    @apply flex h-12 w-12 items-center justify-center rounded-lg border border-blue-100 bg-skyline text-trust shadow-line;
+  }
+
+  .btn-primary {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full bg-trust px-5 py-3 text-sm font-semibold text-white shadow-soft transition duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.01] hover:bg-blue-700 hover:shadow-glow active:translate-y-0 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-navy shadow-line transition duration-200 ease-out hover:-translate-y-0.5 hover:border-trust/40 hover:text-trust hover:shadow-soft active:translate-y-0 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .input-premium {
+    @apply focus-ring border border-slate-200 bg-white text-sm text-ink shadow-line transition duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-trust focus:shadow-glow;
+  }
+
+  .badge-pulse {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .skeleton-line {
+    background: linear-gradient(90deg, #e2e8f0 0%, #f8fafc 45%, #e2e8f0 90%);
+    background-size: 480px 100%;
+    @apply animate-shimmer rounded-full;
+  }
+}
